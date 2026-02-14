@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Winwin Uzbekistan | BMW 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 95px; /* sticky tugma uchun joy */
+            position: relative;
+        }
+
+        /* FON – 50% shaffof, siz bergan rasm */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://tse4.mm.bing.net/th/id/OIP.ESXPPDthWCVEYQu9vkmHLQHaFj?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3') center/cover no-repeat;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* ASOSIY KONTEYNER – ixcham */
+        .container {
+            max-width: 700px;
+            width: 100%;
+            padding: 15px 15px 20px;
+            z-index: 2;
+        }
+
+        /* ===== YASHIL AKSENTLAR ===== */
+        .green { color: #4caf50; }
+        .green-border { border: 2px solid #4caf50; }
+        .green-bg { background: #4caf50; color: #000; }
+        .glow { text-shadow: 0 0 8px #4caf50; }
+        .btn-green {
+            background: linear-gradient(145deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            box-shadow: 0 5px 20px #4caf50;
+        }
+
+        /* ANIMATSIYALAR */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeInUp 0.6s ease forwards; }
+
+        /* HEADER – ixcham */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            padding: 12px 18px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            border: 1px solid #4caf50;
+            box-shadow: 0 0 15px #4caf50;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #4caf50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .badge {
+            background: #4caf50;
+            color: #000;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 16px;
+            box-shadow: 0 0 15px #4caf50;
+        }
+
+        /* HERO BMW – ixcham va yorqin */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 35px;
+            padding: 20px 15px;
+            margin-bottom: 25px;
+            border: 1px solid #4caf50;
+            animation: fadeInUp 0.7s;
+        }
+        .hero-img {
+            flex: 1 1 200px;
+            text-align: center;
+        }
+        .hero-img img {
+            max-width: 100%;
+            width: 280px;
+            border-radius: 25px;
+            filter: drop-shadow(0 0 20px #4caf50) brightness(1.3);
+            transition: transform 0.3s;
+        }
+        .hero-img img:hover { transform: scale(1.02) rotate(1deg); }
+        .hero-text {
+            flex: 1 1 220px;
+        }
+        .hero-text h1 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero-text h1 span { color: #4caf50; display: block; }
+        .hero-text .sub {
+            font-size: 16px;
+            border-left: 4px solid #4caf50;
+            padding-left: 12px;
+            margin: 10px 0;
+        }
+
+        /* QADAMLAR – yanada ixcham */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .step {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #4caf50;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .step i { font-size: 20px; color: #4caf50; }
+
+        /* PROMO KOD – pulsatsiya */
+        .promo-box {
+            background: #000;
+            border: 2px dashed #4caf50;
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px auto;
+            box-shadow: 0 0 20px #4caf50;
+            animation: pulse 2s infinite;
+        }
+        .promo-code {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #4caf50;
+        }
+
+        /* SOVG‘ALAR – grid ixcham */
+        .section-title {
+            font-size: 26px;
+            text-align: center;
+            margin: 30px 0 15px;
+        }
+        .section-title span { color: #4caf50; }
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .prize-card {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 25px;
+            padding: 15px 8px;
+            text-align: center;
+            border: 1px solid #4caf50;
+            transition: 0.3s;
+        }
+        .prize-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px #4caf50;
+        }
+        .prize-card i { font-size: 32px; color: #4caf50; margin-bottom: 8px; }
+        .prize-card h3 { font-size: 18px; }
+        .prize-card p { font-size: 14px; color: #ccc; }
+
+        /* DO‘STLAR BONUSI */
+        .friends {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            border-radius: 35px;
+            padding: 20px;
+            text-align: center;
+            margin: 30px 0;
+            border: 1px solid #4caf50;
+        }
+        .friends h2 { font-size: 24px; color: #4caf50; }
+        .friends p { font-size: 16px; }
+
+        /* STICKY TUGMA – doimiy pastda */
+        .sticky-btn {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 600px;
+            z-index: 1000;
+            text-align: center;
+        }
+        .btn-reg {
+            display: block;
+            background: linear-gradient(145deg, #4caf50, #2e7d32);
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            padding: 16px 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 5px 25px #4caf50;
+            border: 2px solid #8bc34a;
+            text-transform: uppercase;
+            transition: 0.2s;
+            animation: pulse 2s infinite;
+        }
+        .btn-reg i { margin-right: 10px; }
+        .btn-reg:hover { background: #66bb6a; transform: scale(1.02); }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        /* MOBIL UCHUN QO‘SHIMCHA IXCHAMLASH */
+        @media (max-width: 450px) {
+            .hero-text h1 { font-size: 28px; }
+            .promo-code { font-size: 26px; }
+            .btn-reg { font-size: 20px; padding: 14px; }
+            .step { font-size: 12px; padding: 6px 12px; }
+            .prize-card h3 { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header fade-up">
+            <span class="logo">WINWIN UZ</span>
+            <span class="badge"><i class="fas fa-car"></i> BMW 2026</span>
+        </div>
+
+        <!-- HERO BMW -->
+        <div class="hero">
+            <div class="hero-img">
+                <img src="https://i.ibb.co/wVTfcFm/5778528650666904738.jpg" alt="BMW" onerror="this.src='https://via.placeholder.com/400?text=BMW'">
+            </div>
+            <div class="hero-text">
+                <h1><span>BMW</span> YUTIB OL!</h1>
+                <div class="sub">Raisboy yutdi – endi sizning imkoniyat</div>
+                <div style="background:#4caf50; color:#000; display:inline-block; padding:6px 20px; border-radius:40px; font-weight:700; margin-top:8px;">2026</div>
+            </div>
+        </div>
+
+        <!-- QADAMLAR (ixcham) -->
+        <div class="steps">
+            <div class="step"><i class="fas fa-user-plus"></i> Ro‘yxat</div>
+            <div class="step"><i class="fas fa-coins"></i> $10 aylanma</div>
+            <div class="step"><i class="fas fa-fire"></i> Faollik</div>
+        </div>
+
+        <!-- PROMOKOD (pulsatsiya) -->
+        <div style="text-align:center;">
+            <div class="promo-box">
+                <span class="promo-code">win_21450</span>
+            </div>
+            <p style="color:#4caf50; font-size:14px; margin:5px 0 10px;">Ro‘yxatda kirit – imkoniyatni oshir</p>
+        </div>
+
+        <!-- SOVG‘ALAR (3 ta) -->
+        <h2 class="section-title"><span>100+</span> sovg‘alar</h2>
+        <div class="prize-grid">
+            <div class="prize-card"><i class="fas fa-laptop"></i><h3>MacBook</h3><p>15 dona</p></div>
+            <div class="prize-card"><i class="fas fa-mobile-alt"></i><h3>iPhone 17 Pro</h3><p>30 dona</p></div>
+            <div class="prize-card"><i class="fas fa-gift"></i><h3>Yana 100+</h3><p>qimmatbaho</p></div>
+        </div>
+
+        <!-- DO‘STLAR TAKLIFI -->
+        <div class="friends">
+            <i class="fas fa-user-friends" style="font-size:36px; color:#4caf50;"></i>
+            <h2>Do‘stlarni taklif</h2>
+            <p>Har bir taklif uchun ball – imkoniyat ortadi</p>
+            <p style="color:#4caf50;">@testuser</p>
+        </div>
+
+        <!-- DEPOSIT BONUS -->
+        <div style="background:rgba(0,0,0,0.7); border-radius:30px; padding:18px; text-align:center; border:1px solid #4caf50;">
+            <i class="fas fa-database" style="font-size:32px; color:#4caf50;"></i>
+            <p style="font-size:16px;"><span class="green">Ko‘p deposit</span> = ko‘p imkoniyat</p>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Winwin Uzbekistan • 2026</p>
+        </div>
+    </div>
+
+    <!-- STICKY REGISTER BUTTON (doimiy pastda) -->
+    <div class="sticky-btn">
+        <a href="https://refpa712080.pro/L?tag=d_4543807m_64485c_&site=4543807&ad=64485" class="btn-reg" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-hand-pointer"></i> RO‘YXATDAN O‘TISH
+        </a>
+    </div>
+</body>
+</html>
